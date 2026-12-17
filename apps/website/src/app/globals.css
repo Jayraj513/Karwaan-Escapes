@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --karwaan-forest: #14251d;
+  --karwaan-forest-light: #1c3328;
+  --karwaan-charcoal: #111513;
+  --karwaan-ivory: #f4f1e8;
+  --karwaan-ivory-soft: #ebe6d8;
+  --karwaan-stone: #b9b5a8;
+  --karwaan-stone-dark: #5b635e;
+  --karwaan-gold: #e7c943;
+  --karwaan-gold-muted: #b89823;
+}
+
+@theme inline {
+  --color-forest: var(--karwaan-forest);
+  --color-forest-light: var(--karwaan-forest-light);
+  --color-charcoal: var(--karwaan-charcoal);
+  --color-ivory: var(--karwaan-ivory);
+  --color-ivory-soft: var(--karwaan-ivory-soft);
+  --color-stone: var(--karwaan-stone);
+  --color-stone-dark: var(--karwaan-stone-dark);
+  --color-gold: var(--karwaan-gold);
+  --color-gold-muted: var(--karwaan-gold-muted);
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--karwaan-charcoal);
+  color: var(--karwaan-ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--karwaan-charcoal);
+  color: var(--karwaan-ivory);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(231, 201, 67, 0.25);
+  color: var(--karwaan-ivory);
+}
+
+/* Custom hairline utility for editorial dividers */
+.editorial-rule {
+  border-color: rgba(185, 181, 168, 0.18);
+}
+
+.editorial-rule-dark {
+  border-color: rgba(20, 37, 29, 0.14);
+}

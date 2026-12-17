@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Karwaan Escapes Emblem">
+  <rect width="64" height="64" rx="14" fill="#14251D"/>
+  <circle cx="43.5" cy="19.5" r="4.25" fill="#E7C943"/>
+  <path d="M43.5 11.5V13.5M43.5 25.5V27.5M35.5 19.5H37.5M49.5 19.5H51.5" stroke="#E7C943" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M10 45L23.5 22L32.5 34.5L40.5 25.5L54 45" stroke="#F4F1E8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.5 45L28 31.5L35.5 39.5" stroke="#B9B5A8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 49.5C21 49.5 24 43 32 43C39.5 43 43 49.5 52 49.5" stroke="#E7C943" stroke-width="2" stroke-linecap="round"/>
+</svg>

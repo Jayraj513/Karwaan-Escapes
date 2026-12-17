@@ -1,0 +1,58 @@
+import type { GalleryItem } from "@/types/trip";
+
+export const DEMO_GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: "gal-1",
+    src: "/images/demo/hero-sahyadri.jpg",
+    alt: "Demo editorial visual of misty Sahyadri mountain peaks at sunrise",
+    title: "Dawn Over the Escarpment",
+    environment: "Sahyadri Ridgelines (Demo Visual)",
+    aspect: "wide",
+    isDemoStock: true,
+  },
+  {
+    id: "gal-2",
+    src: "/images/demo/forest-trail.jpg",
+    alt: "Demo editorial visual of moss-covered stone trail inside an emerald forest",
+    title: "Moss & Canopy Pass",
+    environment: "Monsoon Forest Trail (Demo Visual)",
+    aspect: "portrait",
+    isDemoStock: true,
+  },
+  {
+    id: "gal-3",
+    src: "/images/demo/trek-ridge.jpg",
+    alt: "Demo editorial visual of two trekkers crossing a dramatic cloud-swept ridge",
+    title: "Walking the Cloud Line",
+    environment: "High-Ridge Trekking (Demo Visual)",
+    aspect: "landscape",
+    isDemoStock: true,
+  },
+  {
+    id: "gal-4",
+    src: "/images/demo/wilderness-camp.jpg",
+    alt: "Demo editorial visual of an illuminated tent in a misty pine and evergreen clearing",
+    title: "Lantern Light in the Clearing",
+    environment: "Wilderness Camping (Demo Visual)",
+    aspect: "landscape",
+    isDemoStock: true,
+  },
+  {
+    id: "gal-5",
+    src: "/images/demo/konkan-coast.jpg",
+    alt: "Demo editorial visual of a quiet curved sandy cove along green coastal cliffs",
+    title: "Where the Cliffs Meet the Tide",
+    environment: "Konkan Coastline (Demo Visual)",
+    aspect: "wide",
+    isDemoStock: true,
+  },
+  {
+    id: "gal-6",
+    src: "/images/demo/group-plateau.jpg",
+    alt: "Demo editorial visual of a small group walking across a highland plateau at sunrise",
+    title: "Shared Rhythm at First Light",
+    environment: "Group Highland Traverse (Demo Visual)",
+    aspect: "landscape",
+    isDemoStock: true,
+  },
+];
