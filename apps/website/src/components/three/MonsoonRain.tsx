@@ -6,19 +6,22 @@ import * as THREE from "three";
 
 interface MonsoonRainProps {
   rainRef: { current: number };
+  isCompactViewport?: boolean;
 }
 
-const DROP_COUNT = 650;
-
-export function MonsoonRain({ rainRef }: MonsoonRainProps) {
+export function MonsoonRain({
+  rainRef,
+  isCompactViewport = false,
+}: MonsoonRainProps) {
   const linesRef = useRef<THREE.LineSegments>(null);
   const matRef = useRef<THREE.LineBasicMaterial>(null);
+  const dropCount = isCompactViewport ? 300 : 650;
 
   const { positions, speeds } = useMemo(() => {
-    const pos = new Float32Array(DROP_COUNT * 6);
-    const spd = new Float32Array(DROP_COUNT);
+    const pos = new Float32Array(dropCount * 6);
+    const spd = new Float32Array(dropCount);
 
-    for (let i = 0; i < DROP_COUNT; i++) {
+    for (let i = 0; i < dropCount; i++) {
       const s1 = Math.sin(i * 12.9898) * 43758.5453;
       const s2 = Math.sin(i * 78.233) * 24634.6345;
       const s3 = Math.sin(i * 39.425) * 19283.421;
@@ -29,7 +32,6 @@ export function MonsoonRain({ rainRef }: MonsoonRainProps) {
       const z = -((s3 - Math.floor(s3)) * 20) + 3;
       const len = 0.55 + (s4 - Math.floor(s4)) * 0.35;
 
-      // Wind-slanted rain streak
       pos[i * 6] = x;
       pos[i * 6 + 1] = y;
       pos[i * 6 + 2] = z;
@@ -42,12 +44,12 @@ export function MonsoonRain({ rainRef }: MonsoonRainProps) {
     }
 
     return { positions: pos, speeds: spd };
-  }, []);
+  }, [dropCount]);
 
   useFrame((_, delta) => {
     const rain = rainRef.current;
     if (matRef.current) {
-      matRef.current.opacity = rain * 0.42;
+      matRef.current.opacity = rain * 0.45;
     }
 
     if (!linesRef.current || rain < 0.02) return;
@@ -57,7 +59,7 @@ export function MonsoonRain({ rainRef }: MonsoonRainProps) {
       .position as THREE.BufferAttribute;
     const arr = attr.array as Float32Array;
 
-    for (let i = 0; i < DROP_COUNT; i++) {
+    for (let i = 0; i < dropCount; i++) {
       const idx = i * 6;
       const dy = speeds[i] * dt;
       const dx = -2.4 * dt;

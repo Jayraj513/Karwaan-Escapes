@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 interface DemoBadgeProps {
   label?: string;
-  tone?: "dark" | "light";
+  tone?: "dark" | "forest";
   className?: string;
 }
 
@@ -16,8 +16,8 @@ export function DemoBadge({
       className={cn(
         "inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.16em] uppercase",
         tone === "dark"
-          ? "border-gold/40 bg-charcoal/80 text-gold"
-          : "border-forest/25 bg-forest/5 text-forest",
+          ? "border-gold/45 bg-charcoal/85 text-gold"
+          : "border-gold/40 bg-forest/85 text-gold",
         className
       )}
     >

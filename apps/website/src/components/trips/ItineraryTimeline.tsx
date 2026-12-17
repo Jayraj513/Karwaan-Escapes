@@ -25,32 +25,32 @@ export function ItineraryTimeline({ itinerary }: ItineraryTimelineProps) {
       {/* Static base track */}
       <div
         aria-hidden="true"
-        className="absolute bottom-2 left-0 top-2 w-px bg-forest/15"
+        className="absolute bottom-2 left-0 top-2 w-px bg-stone/20"
       />
       {/* Scroll-driven golden progress line */}
       {!prefersReduced && (
         <motion.div
           aria-hidden="true"
           style={{ scaleY }}
-          className="absolute bottom-2 left-0 top-2 w-px origin-top bg-gold-muted"
+          className="absolute bottom-2 left-0 top-2 w-px origin-top bg-gold"
         />
       )}
 
       <div className="space-y-8">
         {itinerary.map((step, idx) => (
           <ScrollReveal key={step.day} direction="left" delay={idx * 0.08}>
-            <article className="relative">
+            <article className="relative border border-stone/15 bg-forest/35 p-5 sm:p-6">
               <span
                 aria-hidden="true"
-                className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-forest bg-gold sm:-left-[37px]"
+                className="absolute -left-[29px] top-6 h-2.5 w-2.5 rounded-full border border-charcoal bg-gold sm:-left-[37px]"
               />
-              <p className="font-mono text-[11px] font-medium tracking-[0.22em] text-gold-muted uppercase">
+              <p className="font-mono text-[11px] font-medium tracking-[0.22em] text-gold uppercase">
                 {step.day}
               </p>
-              <h3 className="mt-1.5 font-display text-2xl font-medium text-forest">
+              <h3 className="mt-1.5 font-display text-2xl font-medium text-ivory">
                 {step.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-forest/80">
+              <p className="mt-2.5 text-sm leading-relaxed text-stone">
                 {step.summary}
               </p>
             </article>

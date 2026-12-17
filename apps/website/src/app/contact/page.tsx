@@ -55,22 +55,19 @@ export default function ContactPage() {
         atmosphere="canopy-calm"
       />
 
-      <section className="bg-ivory py-16 text-forest md:py-24">
+      <section className="bg-charcoal/30 py-[clamp(3rem,6vw,5.5rem)] text-ivory">
         <Container>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
             {cards.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <ScrollReveal key={item.title} delay={idx * 0.06}>
-                  <div className="h-full border border-forest/15 bg-ivory-soft p-7 transition-all duration-300 hover:-translate-y-1 hover:border-forest/40">
-                    <Icon
-                      className="h-5 w-5 text-gold-muted"
-                      aria-hidden="true"
-                    />
-                    <h2 className="mt-4 font-display text-2xl font-medium">
+                  <div className="h-full border border-stone/18 bg-forest/35 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold/45">
+                    <Icon className="h-5 w-5 text-gold" aria-hidden="true" />
+                    <h2 className="mt-4 font-display text-2xl font-medium text-ivory">
                       {item.title}
                     </h2>
-                    <p className="mt-2 text-sm text-forest/75">{item.body}</p>
+                    <p className="mt-2 text-sm text-stone">{item.body}</p>
                   </div>
                 </ScrollReveal>
               );
@@ -78,7 +75,7 @@ export default function ContactPage() {
           </div>
 
           <ScrollReveal direction="scale" delay={0.1}>
-            <div className="relative mt-12 overflow-hidden border border-forest/20 bg-forest p-8 text-ivory sm:p-12">
+            <div className="relative mt-12 overflow-hidden border border-stone/20 bg-forest p-8 text-ivory sm:p-12">
               <AtmosphericBackground variant="coastal-dusk" tone="dark" />
               <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
                 <div className="max-w-xl">

@@ -13,23 +13,14 @@ interface FAQEntry {
 
 interface FAQAccordionProps {
   items: FAQEntry[];
-  tone?: "light" | "dark";
 }
 
-export function FAQAccordion({ items, tone = "light" }: FAQAccordionProps) {
+export function FAQAccordion({ items }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const prefersReduced = useReducedMotion();
-  const isDark = tone === "dark";
 
   return (
-    <div
-      className={cn(
-        "divide-y border-y",
-        isDark
-          ? "divide-stone/15 border-stone/15"
-          : "divide-forest/15 border-forest/15"
-      )}
-    >
+    <div className="divide-y divide-stone/18 border-y border-stone/18">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -39,27 +30,15 @@ export function FAQAccordion({ items, tone = "light" }: FAQAccordionProps) {
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 aria-expanded={isOpen}
-                className="group flex w-full items-start justify-between gap-6 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                className="group flex min-h-[44px] w-full items-start justify-between gap-6 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
                 <div>
                   {item.category && (
-                    <span
-                      className={cn(
-                        "mb-1.5 block font-mono text-[10px] tracking-[0.2em] uppercase",
-                        isDark ? "text-gold" : "text-gold-muted"
-                      )}
-                    >
+                    <span className="mb-1.5 block font-mono text-[10px] tracking-[0.2em] text-gold uppercase">
                       {item.category}
                     </span>
                   )}
-                  <span
-                    className={cn(
-                      "font-display text-xl font-medium transition-colors sm:text-2xl",
-                      isDark
-                        ? "text-ivory group-hover:text-gold"
-                        : "text-forest group-hover:text-gold-muted"
-                    )}
-                  >
+                  <span className="font-display text-xl font-medium text-ivory transition-colors group-hover:text-gold sm:text-2xl">
                     {item.question}
                   </span>
                 </div>
@@ -68,14 +47,10 @@ export function FAQAccordion({ items, tone = "light" }: FAQAccordionProps) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "relative mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center border transition-colors duration-300",
-                    isDark
-                      ? "border-stone/25 text-ivory"
-                      : "border-forest/20 text-forest",
-                    isOpen &&
-                      (isDark
-                        ? "border-gold bg-gold text-charcoal"
-                        : "border-forest bg-forest text-ivory")
+                    "relative mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center border transition-colors duration-300",
+                    isOpen
+                      ? "border-gold bg-gold text-charcoal"
+                      : "border-stone/30 text-ivory group-hover:border-gold/60"
                   )}
                 >
                   <span className="h-[1.5px] w-3 bg-current" />
@@ -111,12 +86,7 @@ export function FAQAccordion({ items, tone = "light" }: FAQAccordionProps) {
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <p
-                      className={cn(
-                        "pt-4 pr-10 text-sm leading-relaxed",
-                        isDark ? "text-stone" : "text-forest/80"
-                      )}
-                    >
+                    <p className="pt-4 pr-10 text-sm leading-relaxed text-stone">
                       {item.answer}
                     </p>
                   </motion.div>

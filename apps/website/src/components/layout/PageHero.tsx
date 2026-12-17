@@ -3,7 +3,6 @@ import {
   type AtmosphereVariant,
 } from "@/components/atmosphere/AtmosphericBackground";
 import { AnimatedText } from "@/components/motion/AnimatedText";
-import { ParallaxImage } from "@/components/motion/ParallaxImage";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { Container } from "@/components/ui/Container";
 import { DemoBadge } from "@/components/ui/DemoBadge";
@@ -22,28 +21,15 @@ export function PageHero({
   eyebrow,
   title,
   description,
-  image = "/images/demo/hero-sahyadri.jpg",
-  imageAlt = "Demo mountain landscape visual",
   showDemoBadge = true,
   atmosphere = "ridge-mist",
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-stone/15 bg-charcoal pb-14 pt-28 text-ivory sm:pb-18 sm:pt-36 md:pb-24 md:pt-40">
-      <div className="pointer-events-none absolute inset-0">
-        <ParallaxImage
-          src={image}
-          alt={imageAlt}
-          priority
-          offset={22}
-          sizes="100vw"
-          imageClassName="object-[50%_40%] opacity-35"
-          className="h-full w-full"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/75 to-forest/70"
-        />
-      </div>
+    <section className="relative overflow-hidden border-b border-stone/20 bg-charcoal/30 pb-[clamp(2.5rem,5vw,4.5rem)] pt-[clamp(6.5rem,11vw,9.5rem)] text-ivory">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-charcoal/35 via-charcoal/45 to-charcoal/65"
+      />
 
       <AtmosphericBackground variant={atmosphere} tone="dark" />
 
@@ -62,11 +48,11 @@ export function PageHero({
           text={title}
           immediate
           delay={0.08}
-          className="mt-4 max-w-4xl font-display text-4xl font-medium leading-[1.06] tracking-tight text-ivory sm:text-6xl"
+          className="mt-4 max-w-4xl font-display text-[clamp(2.15rem,4.5vw,3.75rem)] font-medium leading-[1.06] tracking-tight text-ivory"
         />
 
         <ScrollReveal direction="up" delay={0.16} distance={14}>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory/80 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory/85 sm:text-lg">
             {description}
           </p>
         </ScrollReveal>

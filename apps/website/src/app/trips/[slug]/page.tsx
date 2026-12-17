@@ -55,15 +55,15 @@ export default async function TripDetailsPage({ params }: TripPageProps) {
     <>
       <TripDetailsHero trip={trip} />
 
-      <section className="bg-ivory py-16 text-forest md:py-24">
+      <section className="bg-charcoal/35 py-[clamp(3rem,6vw,5.5rem)] text-ivory">
         <Container>
-          <div className="mb-12 flex items-start gap-3 border border-forest/15 bg-ivory-soft p-4 text-xs leading-relaxed text-forest/85">
+          <div className="mb-12 flex items-start gap-3 border border-stone/20 bg-forest/45 p-4 text-xs leading-relaxed text-stone">
             <Info
-              className="mt-0.5 h-4 w-4 shrink-0 text-gold-muted"
+              className="mt-0.5 h-4 w-4 shrink-0 text-gold"
               aria-hidden="true"
             />
             <p>
-              <strong className="font-semibold text-forest">
+              <strong className="font-semibold text-ivory">
                 {trip.demoStatusNote}:
               </strong>{" "}
               This page demonstrates the trip detail layout. Replace all
@@ -75,30 +75,30 @@ export default async function TripDetailsPage({ params }: TripPageProps) {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="space-y-16 lg:col-span-8">
               <ScrollReveal>
-                <p className="font-mono text-[11px] tracking-[0.22em] text-gold-muted uppercase">
+                <p className="font-mono text-[11px] tracking-[0.22em] text-gold uppercase">
                   Overview
                 </p>
                 <AnimatedText
                   as="h2"
                   text="About This Experience"
-                  className="mt-2 font-display text-3xl font-medium text-forest sm:text-4xl"
+                  className="mt-2 font-display text-3xl font-medium text-ivory sm:text-4xl"
                 />
-                <p className="mt-4 text-base leading-relaxed text-forest/80">
+                <p className="mt-4 text-base leading-relaxed text-stone">
                   {trip.longDescription}
                 </p>
 
-                <div className="mt-8 border border-forest/15 bg-ivory-soft/60 p-6">
-                  <h3 className="font-mono text-xs font-medium tracking-[0.2em] text-forest uppercase">
+                <div className="mt-8 border border-stone/18 bg-forest/40 p-6">
+                  <h3 className="font-mono text-xs font-medium tracking-[0.2em] text-ivory uppercase">
                     Route Highlights (Sample)
                   </h3>
                   <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {trip.highlights.map((highlight) => (
                       <li
                         key={highlight}
-                        className="flex items-start gap-2.5 text-sm text-forest/80"
+                        className="flex items-start gap-2.5 text-sm text-stone"
                       >
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-gold-muted"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-gold"
                           aria-hidden="true"
                         />
                         <span>{highlight}</span>
@@ -110,18 +110,18 @@ export default async function TripDetailsPage({ params }: TripPageProps) {
 
               {trip.galleryImages.length > 0 && (
                 <ScrollReveal>
-                  <p className="font-mono text-[11px] tracking-[0.22em] text-gold-muted uppercase">
+                  <p className="font-mono text-[11px] tracking-[0.22em] text-gold uppercase">
                     Visual Atmosphere
                   </p>
                   <AnimatedText
                     as="h2"
                     text="Terrain Preview (Demo Visuals)"
-                    className="mt-2 font-display text-3xl font-medium text-forest sm:text-4xl"
+                    className="mt-2 font-display text-3xl font-medium text-ivory sm:text-4xl"
                   />
                   <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                     {trip.galleryImages.map((img) => (
                       <figure key={img.src} className="group">
-                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
+                        <div className="relative aspect-[16/10] w-full overflow-hidden border border-stone/18 bg-forest/35">
                           <Image
                             src={img.src}
                             alt={img.alt}
@@ -130,7 +130,7 @@ export default async function TripDetailsPage({ params }: TripPageProps) {
                             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                         </div>
-                        <figcaption className="mt-2.5 font-mono text-[11px] text-stone-dark uppercase">
+                        <figcaption className="mt-2.5 font-mono text-[11px] text-stone uppercase">
                           {img.caption}
                         </figcaption>
                       </figure>
@@ -140,24 +140,28 @@ export default async function TripDetailsPage({ params }: TripPageProps) {
               )}
 
               <div>
-                <p className="font-mono text-[11px] tracking-[0.22em] text-gold-muted uppercase">
+                <p className="font-mono text-[11px] tracking-[0.22em] text-gold uppercase">
                   Day-by-Day Structure
                 </p>
-                <h2 className="mt-2 font-display text-3xl font-medium text-forest sm:text-4xl">
-                  Sample Itinerary Outline
-                </h2>
+                <AnimatedText
+                  as="h2"
+                  text="Sample Itinerary Outline"
+                  className="mt-2 font-display text-3xl font-medium text-ivory sm:text-4xl"
+                />
                 <div className="mt-8">
                   <ItineraryTimeline itinerary={trip.itinerary} />
                 </div>
               </div>
 
               <div>
-                <p className="font-mono text-[11px] tracking-[0.22em] text-gold-muted uppercase">
+                <p className="font-mono text-[11px] tracking-[0.22em] text-gold uppercase">
                   Logistics &amp; Preparation
                 </p>
-                <h2 className="mt-2 font-display text-3xl font-medium text-forest sm:text-4xl">
-                  Trip Information
-                </h2>
+                <AnimatedText
+                  as="h2"
+                  text="Trip Information"
+                  className="mt-2 font-display text-3xl font-medium text-ivory sm:text-4xl"
+                />
                 <div className="mt-8">
                   <TripInformation trip={trip} />
                 </div>
@@ -165,14 +169,16 @@ export default async function TripDetailsPage({ params }: TripPageProps) {
 
               {trip.faqs.length > 0 && (
                 <div>
-                  <p className="font-mono text-[11px] tracking-[0.22em] text-gold-muted uppercase">
+                  <p className="font-mono text-[11px] tracking-[0.22em] text-gold uppercase">
                     Questions
                   </p>
-                  <h2 className="mt-2 font-display text-3xl font-medium text-forest sm:text-4xl">
-                    Route FAQs
-                  </h2>
+                  <AnimatedText
+                    as="h2"
+                    text="Route FAQs"
+                    className="mt-2 font-display text-3xl font-medium text-ivory sm:text-4xl"
+                  />
                   <div className="mt-6">
-                    <FAQAccordion items={trip.faqs} tone="light" />
+                    <FAQAccordion items={trip.faqs} />
                   </div>
                 </div>
               )}

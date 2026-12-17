@@ -15,36 +15,36 @@ export function UpcomingTripsSection({ trips }: UpcomingTripsSectionProps) {
   return (
     <section
       aria-labelledby="upcoming-trips-heading"
-      className="relative overflow-hidden border-t editorial-rule-dark bg-ivory-soft py-24 text-forest md:py-32"
+      className="relative overflow-hidden border-t editorial-rule bg-forest/20 py-[clamp(4rem,7vw,8rem)] text-ivory"
     >
-      <MistLayer tone="light" />
+      <MistLayer tone="dark" />
 
       <Container className="relative z-10">
         <ScrollReveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] font-medium tracking-[0.24em] text-gold-muted uppercase">
+              <p className="font-mono text-[11px] font-medium tracking-[0.24em] text-gold uppercase">
                 02 — Upcoming Adventures (Demo Preview)
               </p>
               <AnimatedText
                 as="h2"
                 text="Sample Routes & Itinerary Previews."
-                className="mt-3 font-display text-4xl font-medium leading-[1.08] tracking-tight text-forest sm:text-5xl"
+                className="mt-3 font-display text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-tight text-ivory"
               />
             </div>
-            <ButtonLink href="/trips" variant="outline-dark">
+            <ButtonLink href="/trips" variant="outline-light">
               View All Trips
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
           </div>
 
-          <div className="mt-8 flex items-start gap-3 border border-forest/15 bg-ivory px-4 py-3.5 text-xs leading-relaxed text-forest/80">
+          <div className="mt-8 flex items-start gap-3 border border-stone/25 bg-charcoal/70 px-4 py-3.5 text-xs leading-relaxed text-stone backdrop-blur-sm">
             <Info
-              className="mt-0.5 h-4 w-4 shrink-0 text-gold-muted"
+              className="mt-0.5 h-4 w-4 shrink-0 text-gold"
               aria-hidden="true"
             />
             <p>
-              <strong className="font-semibold text-forest">
+              <strong className="font-semibold text-ivory">
                 Demo Content Notice:
               </strong>{" "}
               The routes below are structural placeholders created to preview
@@ -56,7 +56,7 @@ export function UpcomingTripsSection({ trips }: UpcomingTripsSectionProps) {
         </ScrollReveal>
 
         <div className="mt-10">
-          <TripGrid trips={trips} tone="light" />
+          <TripGrid trips={trips} tone="dark" />
         </div>
       </Container>
     </section>

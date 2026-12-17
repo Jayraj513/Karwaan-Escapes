@@ -48,7 +48,7 @@ export function TripFilters({ trips, categories }: TripFiltersProps) {
       <div
         role="tablist"
         aria-label="Filter trips by experience category"
-        className="flex flex-wrap items-center gap-2.5 border-b editorial-rule-dark pb-6"
+        className="flex flex-wrap items-center gap-2.5 border-b editorial-rule pb-6"
       >
         {tabs.map((tab) => {
           const isSelected = activeCategory === tab.id;
@@ -60,17 +60,17 @@ export function TripFilters({ trips, categories }: TripFiltersProps) {
               aria-selected={isSelected}
               onClick={() => handleSelect(tab.id)}
               className={cn(
-                "relative border px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.18em] uppercase transition-colors",
+                "relative min-h-[44px] border px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.18em] uppercase transition-colors",
                 isSelected
-                  ? "border-forest text-ivory"
-                  : "border-forest/20 bg-transparent text-forest hover:border-forest"
+                  ? "border-gold text-charcoal"
+                  : "border-stone/25 bg-forest/30 text-ivory/90 hover:border-gold/60 hover:text-gold"
               )}
             >
               {isSelected && (
                 <motion.span
                   layoutId={prefersReduced ? undefined : "trip-filter-pill"}
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                  className="absolute inset-0 bg-forest"
+                  className="absolute inset-0 bg-gold"
                   aria-hidden="true"
                 />
               )}
@@ -81,7 +81,7 @@ export function TripFilters({ trips, categories }: TripFiltersProps) {
       </div>
 
       <div className="mt-10">
-        <TripGrid trips={filteredTrips} tone="light" />
+        <TripGrid trips={filteredTrips} tone="forest" />
       </div>
     </div>
   );

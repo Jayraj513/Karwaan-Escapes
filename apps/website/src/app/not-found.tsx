@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[75vh] items-center bg-charcoal py-32 text-ivory">
+    <section className="flex min-h-[75vh] items-center bg-charcoal/35 py-32 text-ivory">
       <Container className="max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.24em] text-gold uppercase">
           404 — Trail Not Found

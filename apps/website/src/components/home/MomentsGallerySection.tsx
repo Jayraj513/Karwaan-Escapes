@@ -17,27 +17,27 @@ export function MomentsGallerySection({ items }: MomentsGallerySectionProps) {
   return (
     <section
       aria-labelledby="gallery-heading"
-      className="bg-ivory py-24 text-forest md:py-32"
+      className="border-t editorial-rule bg-forest/20 py-[clamp(4rem,7vw,8rem)] text-ivory"
     >
       <Container>
         <ScrollReveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] font-medium tracking-[0.24em] text-gold-muted uppercase">
+              <p className="font-mono text-[11px] font-medium tracking-[0.24em] text-gold uppercase">
                 05 — Moments &amp; Landscapes
               </p>
               <AnimatedText
                 as="h2"
                 text="Atmosphere Before Crowds."
-                className="mt-3 font-display text-4xl font-medium leading-[1.08] tracking-tight text-forest sm:text-5xl"
+                className="mt-3 font-display text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-tight text-ivory"
               />
             </div>
-            <ButtonLink href="/gallery" variant="outline-dark">
+            <ButtonLink href="/gallery" variant="outline-light">
               Open Full Gallery
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
           </div>
-          <p className="mt-4 font-mono text-[11px] tracking-wider text-stone-dark uppercase">
+          <p className="mt-4 font-mono text-[11px] tracking-wider text-stone uppercase">
             Note: Representative mood &amp; terrain visuals shown below; genuine
             Karwaan field photography will be added by the owner.
           </p>
@@ -46,11 +46,11 @@ export function MomentsGallerySection({ items }: MomentsGallerySectionProps) {
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-12 md:auto-rows-[220px] lg:auto-rows-[250px]">
           {previewItems.map((item, idx) => {
             const layoutClasses = [
-              "md:col-span-7 md:row-span-2 aspect-[16/10] md:aspect-auto",
-              "md:col-span-5 md:row-span-2 aspect-[4/5] md:aspect-auto",
-              "md:col-span-4 md:row-span-1 aspect-[16/10] md:aspect-auto",
-              "md:col-span-4 md:row-span-1 aspect-[16/10] md:aspect-auto",
-              "md:col-span-4 md:row-span-1 aspect-[16/10] md:aspect-auto",
+              "md:col-span-7 md:row-span-2 min-h-[260px] md:min-h-0",
+              "md:col-span-5 md:row-span-2 min-h-[280px] md:min-h-0",
+              "md:col-span-4 md:row-span-1 min-h-[240px] md:min-h-0",
+              "md:col-span-4 md:row-span-1 min-h-[240px] md:min-h-0",
+              "md:col-span-4 md:row-span-1 min-h-[240px] md:min-h-0",
             ][idx];
 
             return (
@@ -62,7 +62,7 @@ export function MomentsGallerySection({ items }: MomentsGallerySectionProps) {
               >
                 <Link
                   href="/gallery"
-                  className="group relative block h-full w-full overflow-hidden bg-charcoal"
+                  className="group relative flex h-full w-full flex-col justify-end overflow-hidden border border-stone/25 bg-charcoal/65 p-5 transition-colors duration-300 hover:border-gold/55"
                 >
                   <Image
                     src={item.src}
@@ -73,9 +73,9 @@ export function MomentsGallerySection({ items }: MomentsGallerySectionProps) {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+                    className="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/25 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-100"
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-5 text-ivory transition-transform duration-300 group-hover:-translate-y-1">
+                  <div className="relative z-10 text-ivory transition-transform duration-300 group-hover:-translate-y-1">
                     <p className="font-mono text-[10px] tracking-[0.18em] text-gold uppercase">
                       {item.environment}
                     </p>

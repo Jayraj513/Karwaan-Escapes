@@ -30,15 +30,15 @@ export default async function TripsPage() {
         atmosphere="ridge-mist"
       />
 
-      <section className="bg-ivory py-16 text-forest md:py-24">
+      <section className="bg-charcoal/30 py-[clamp(3rem,6vw,5.5rem)] text-ivory">
         <Container>
-          <div className="mb-10 flex items-start gap-3 border border-forest/15 bg-ivory-soft p-4 text-xs leading-relaxed text-forest/80">
+          <div className="mb-10 flex items-start gap-3 border border-stone/20 bg-forest/45 p-4 text-xs leading-relaxed text-stone">
             <Info
-              className="mt-0.5 h-4 w-4 shrink-0 text-gold-muted"
+              className="mt-0.5 h-4 w-4 shrink-0 text-gold"
               aria-hidden="true"
             />
             <p>
-              <strong className="font-semibold text-forest">
+              <strong className="font-semibold text-ivory">
                 Owner Review Stage:
               </strong>{" "}
               Every trip card below uses clearly marked demo placeholders. Real
@@ -49,7 +49,7 @@ export default async function TripsPage() {
 
           <Suspense
             fallback={
-              <div className="py-12 text-sm text-forest/70">
+              <div className="py-12 text-sm text-stone">
                 Loading trip categories…
               </div>
             }

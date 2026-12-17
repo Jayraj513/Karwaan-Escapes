@@ -31,13 +31,13 @@ export default async function EnquiryPage() {
         atmosphere="canopy-calm"
       />
 
-      <section className="bg-ivory py-16 text-forest md:py-24">
+      <section className="bg-charcoal/30 py-[clamp(3rem,6vw,5.5rem)] text-ivory">
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <Suspense
                 fallback={
-                  <div className="border border-forest/15 p-8 text-sm text-forest/70">
+                  <div className="border border-stone/20 bg-forest/30 p-8 text-sm text-stone">
                     Loading enquiry form…
                   </div>
                 }
@@ -48,7 +48,7 @@ export default async function EnquiryPage() {
 
             <aside className="space-y-6 lg:col-span-4">
               <ScrollReveal delay={0.08}>
-                <div className="relative overflow-hidden border border-forest/15 bg-forest p-7 text-ivory">
+                <div className="relative overflow-hidden border border-stone/18 bg-forest p-7 text-ivory">
                   <AtmosphericParticles count={6} tone="dark" />
                   <div className="relative z-10">
                     <p className="font-mono text-[10px] tracking-[0.22em] text-gold uppercase">
@@ -68,7 +68,7 @@ export default async function EnquiryPage() {
                           href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex w-full items-center justify-center gap-2 bg-gold px-5 py-3.5 text-xs font-semibold tracking-[0.18em] text-charcoal uppercase"
+                          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-gold px-5 py-3.5 text-xs font-semibold tracking-[0.18em] text-charcoal uppercase"
                         >
                           <MessageCircle
                             className="h-4 w-4"
@@ -77,7 +77,7 @@ export default async function EnquiryPage() {
                           Message on WhatsApp
                         </a>
                       ) : (
-                        <div className="border border-stone/25 bg-charcoal/50 px-4 py-3 font-mono text-[11px] tracking-wider text-stone uppercase">
+                        <div className="border border-stone/25 bg-charcoal/60 px-4 py-3 font-mono text-[11px] tracking-wider text-stone uppercase">
                           WhatsApp disabled until official number is confirmed
                         </div>
                       )}
@@ -87,17 +87,17 @@ export default async function EnquiryPage() {
               </ScrollReveal>
 
               <ScrollReveal delay={0.14}>
-                <div className="border border-forest/15 bg-ivory-soft p-7">
-                  <div className="flex items-center gap-2.5 text-forest">
+                <div className="border border-stone/18 bg-forest/35 p-7">
+                  <div className="flex items-center gap-2.5 text-ivory">
                     <ShieldCheck
-                      className="h-4 w-4 text-gold-muted"
+                      className="h-4 w-4 text-gold"
                       aria-hidden="true"
                     />
                     <h3 className="font-display text-xl font-medium">
                       Honest Demo Safeguards
                     </h3>
                   </div>
-                  <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-forest/80">
+                  <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-stone">
                     <li>No payment is collected on this demo website.</li>
                     <li>
                       No fake confirmation emails or fabricated seat counts are

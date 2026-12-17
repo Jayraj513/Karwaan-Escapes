@@ -54,11 +54,7 @@ body {
   color: var(--karwaan-ivory);
 }
 
-/* Custom hairline utility for editorial dividers */
+/* Custom hairline utility for dark editorial dividers */
 .editorial-rule {
   border-color: rgba(185, 181, 168, 0.18);
-}
-
-.editorial-rule-dark {
-  border-color: rgba(20, 37, 29, 0.14);
 }

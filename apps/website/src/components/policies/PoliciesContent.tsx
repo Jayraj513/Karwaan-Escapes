@@ -45,9 +45,9 @@ export function PoliciesContent({ sections }: PoliciesContentProps) {
       <aside className="lg:col-span-4">
         <nav
           aria-label="Policy sections"
-          className="border border-forest/15 bg-ivory-soft p-6 lg:sticky lg:top-28"
+          className="border border-stone/18 bg-forest/45 p-6 lg:sticky lg:top-28"
         >
-          <p className="font-mono text-[10px] font-medium tracking-[0.22em] text-gold-muted uppercase">
+          <p className="font-mono text-[10px] font-medium tracking-[0.22em] text-gold uppercase">
             Sections Index
           </p>
           <ul className="mt-4 space-y-2">
@@ -59,10 +59,10 @@ export function PoliciesContent({ sections }: PoliciesContentProps) {
                     href={`#${section.id}`}
                     onClick={() => setActiveId(section.id)}
                     className={cn(
-                      "relative flex items-center gap-3 py-2 pl-3 text-sm transition-colors",
+                      "relative flex min-h-[44px] items-center gap-3 py-2 pl-3 text-sm transition-colors",
                       isActive
-                        ? "font-semibold text-forest"
-                        : "text-forest/65 hover:text-forest"
+                        ? "font-semibold text-gold"
+                        : "text-stone hover:text-ivory"
                     )}
                   >
                     {isActive && (
@@ -75,7 +75,7 @@ export function PoliciesContent({ sections }: PoliciesContentProps) {
                           stiffness: 350,
                           damping: 30,
                         }}
-                        className="absolute inset-y-1 left-0 w-0.5 bg-gold-muted"
+                        className="absolute inset-y-2 left-0 w-0.5 bg-gold"
                         aria-hidden="true"
                       />
                     )}
@@ -93,12 +93,12 @@ export function PoliciesContent({ sections }: PoliciesContentProps) {
           <ScrollReveal key={section.id} delay={idx * 0.05}>
             <article
               id={section.id}
-              className="scroll-mt-28 border border-forest/15 bg-ivory-soft/55 p-7 transition-colors duration-300 hover:border-forest/35"
+              className="scroll-mt-28 border border-stone/18 bg-forest/30 p-7 transition-colors duration-300 hover:border-gold/40"
             >
-              <h2 className="font-display text-2xl font-medium text-forest">
+              <h2 className="font-display text-2xl font-medium text-ivory">
                 {section.title}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-forest/80">
+              <p className="mt-3 text-sm leading-relaxed text-stone">
                 {section.body}
               </p>
             </article>

@@ -10,7 +10,7 @@ export function Container({ children, className }: ContainerProps) {
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12 xl:px-16",
+        "mx-auto w-full max-w-[min(94vw,1560px)] px-[clamp(1.25rem,3vw,4rem)]",
         className
       )}
     >

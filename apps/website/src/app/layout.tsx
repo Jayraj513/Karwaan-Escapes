@@ -8,6 +8,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { AppMotionProvider } from "@/components/motion/MotionPrimitives";
 import { PageTransition } from "@/components/motion/PageTransition";
+import { AtmosphereProvider } from "@/components/three/AtmosphereContext";
+import { GlobalMountainBackdrop } from "@/components/three/GlobalMountainBackdrop";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
@@ -68,11 +70,16 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col bg-charcoal text-ivory">
         <AppMotionProvider>
-          <Navbar />
-          <main className="flex-1">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <Footer />
+          <AtmosphereProvider>
+            <GlobalMountainBackdrop />
+            <Navbar />
+            <main className="relative z-10 flex-1">
+              <PageTransition>{children}</PageTransition>
+            </main>
+            <div className="relative z-10">
+              <Footer />
+            </div>
+          </AtmosphereProvider>
         </AppMotionProvider>
       </body>
     </html>

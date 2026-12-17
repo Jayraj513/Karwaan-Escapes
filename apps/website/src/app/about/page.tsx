@@ -54,16 +54,16 @@ export default function AboutPage() {
         atmosphere="alpine-clouds"
       />
 
-      <section className="relative overflow-hidden bg-ivory py-16 text-forest md:py-24">
+      <section className="relative overflow-hidden bg-charcoal/30 py-[clamp(3rem,6vw,5.5rem)] text-ivory">
         <Container className="relative z-10">
           <ScrollReveal>
-            <div className="mb-12 flex items-start gap-3 border border-forest/15 bg-ivory-soft p-4 text-xs leading-relaxed text-forest/85">
+            <div className="mb-12 flex items-start gap-3 border border-stone/20 bg-forest/45 p-4 text-xs leading-relaxed text-stone">
               <Info
-                className="mt-0.5 h-4 w-4 shrink-0 text-gold-muted"
+                className="mt-0.5 h-4 w-4 shrink-0 text-gold"
                 aria-hidden="true"
               />
               <p>
-                <strong className="font-semibold text-forest">
+                <strong className="font-semibold text-ivory">
                   Editable Brand Placeholder:
                 </strong>{" "}
                 Per project guidelines, no founder names, founding years, past
@@ -76,20 +76,20 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <ScrollReveal direction="right" className="lg:col-span-6">
-              <p className="font-mono text-[11px] tracking-[0.22em] text-gold-muted uppercase">
+              <p className="font-mono text-[11px] tracking-[0.22em] text-gold uppercase">
                 The Name &amp; Idea
               </p>
               <AnimatedText
                 as="h2"
                 text='Why "Karwaan"?'
-                className="mt-3 font-display text-3xl font-medium text-forest sm:text-5xl"
+                className="mt-3 font-display text-3xl font-medium text-ivory sm:text-5xl"
               />
-              <p className="mt-5 text-base leading-relaxed text-forest/80">
+              <p className="mt-5 text-base leading-relaxed text-ivory/85">
                 A <em>karwaan</em> is a travelling caravan—a group moving
                 together across shifting terrain, bound not by hurry, but by
                 curiosity for what lies beyond the ridge.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-forest/75">
+              <p className="mt-4 text-sm leading-relaxed text-stone">
                 Karwaan Escapes brings that spirit to modern outdoor travel:
                 mountain treks through the Sahyadris, unhurried nights in
                 wilderness clearings, and quiet escapes along the Konkan coast.
@@ -97,7 +97,7 @@ export default function AboutPage() {
             </ScrollReveal>
 
             <ScrollReveal direction="scale" delay={0.08} className="lg:col-span-6">
-              <div className="group overflow-hidden bg-charcoal">
+              <div className="group overflow-hidden border border-stone/18 bg-forest/35">
                 <ParallaxImage
                   src="/images/demo/wilderness-camp.jpg"
                   alt="Demo editorial visual of a quiet wilderness camp tent at twilight"
@@ -111,34 +111,34 @@ export default function AboutPage() {
           </div>
 
           {/* Animated Brand Ethos & Journey Stages */}
-          <div className="mt-24 border-t editorial-rule-dark pt-16">
+          <div className="mt-24 border-t editorial-rule pt-16">
             <ScrollReveal>
-              <p className="font-mono text-[11px] tracking-[0.22em] text-gold-muted uppercase">
+              <p className="font-mono text-[11px] tracking-[0.22em] text-gold uppercase">
                 Brand Rhythm (Editorial Ethos)
               </p>
               <AnimatedText
                 as="h2"
                 text="How Every Journey Takes Shape."
-                className="mt-3 font-display text-3xl font-medium text-forest sm:text-5xl"
+                className="mt-3 font-display text-3xl font-medium text-ivory sm:text-5xl"
               />
             </ScrollReveal>
 
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
               {GUIDING_STAGES.map((item, idx) => (
                 <ScrollReveal key={item.step} delay={idx * 0.08} direction="up">
-                  <div className="group flex h-full flex-col border border-forest/15 bg-ivory-soft/65 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-forest/40">
-                    <div className="flex items-center justify-between border-b border-forest/12 pb-3">
-                      <span className="font-mono text-xs font-medium tracking-widest text-gold-muted">
+                  <div className="group flex h-full flex-col border border-stone/18 bg-forest/35 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/45">
+                    <div className="flex items-center justify-between border-b border-stone/15 pb-3">
+                      <span className="font-mono text-xs font-medium tracking-widest text-gold">
                         {item.step}
                       </span>
-                      <span className="font-mono text-[10px] tracking-[0.18em] text-stone-dark uppercase">
+                      <span className="font-mono text-[10px] tracking-[0.18em] text-stone uppercase">
                         {item.label}
                       </span>
                     </div>
-                    <h3 className="mt-4 font-display text-2xl font-medium text-forest">
+                    <h3 className="mt-4 font-display text-2xl font-medium text-ivory">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-forest/75">
+                    <p className="mt-2.5 text-sm leading-relaxed text-stone">
                       {item.copy}
                     </p>
                   </div>
@@ -147,17 +147,14 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-20 grid grid-cols-1 gap-8 border-t editorial-rule-dark pt-16 md:grid-cols-2">
+          <div className="mt-20 grid grid-cols-1 gap-8 border-t editorial-rule pt-16 md:grid-cols-2">
             <ScrollReveal direction="up">
-              <div className="h-full border border-forest/15 bg-ivory-soft/70 p-8 transition-colors duration-300 hover:border-forest/35">
-                <Compass
-                  className="h-5 w-5 text-gold-muted"
-                  aria-hidden="true"
-                />
-                <h3 className="mt-4 font-display text-2xl font-medium text-forest">
+              <div className="h-full border border-stone/18 bg-forest/40 p-8 transition-colors duration-300 hover:border-gold/45">
+                <Compass className="h-5 w-5 text-gold" aria-hidden="true" />
+                <h3 className="mt-4 font-display text-2xl font-medium text-ivory">
                   Our Approach to Terrain
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-forest/80">
+                <p className="mt-3 text-sm leading-relaxed text-stone">
                   We prioritize landscapes with room to breathe—ridgelines at
                   dawn, forest trails after rain, and coastal headlands far from
                   noisy tourist strips.
@@ -166,15 +163,12 @@ export default function AboutPage() {
             </ScrollReveal>
 
             <ScrollReveal direction="up" delay={0.08}>
-              <div className="h-full border border-forest/15 bg-ivory-soft/70 p-8 transition-colors duration-300 hover:border-forest/35">
-                <Users
-                  className="h-5 w-5 text-gold-muted"
-                  aria-hidden="true"
-                />
-                <h3 className="mt-4 font-display text-2xl font-medium text-forest">
+              <div className="h-full border border-stone/18 bg-forest/40 p-8 transition-colors duration-300 hover:border-gold/45">
+                <Users className="h-5 w-5 text-gold" aria-hidden="true" />
+                <h3 className="mt-4 font-display text-2xl font-medium text-ivory">
                   Team &amp; Trek Leaders (Placeholder)
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-forest/80">
+                <p className="mt-3 text-sm leading-relaxed text-stone">
                   Verified founder profiles, trek leader introductions, and
                   operational credentials will be published in this section once
                   supplied and approved by the Karwaan Escapes team.
@@ -184,7 +178,7 @@ export default function AboutPage() {
           </div>
 
           <ScrollReveal direction="scale">
-            <div className="relative mt-16 overflow-hidden border border-forest/15 bg-forest p-8 text-ivory sm:p-10">
+            <div className="relative mt-16 overflow-hidden border border-stone/20 bg-forest p-8 text-ivory sm:p-10">
               <AtmosphericBackground variant="canopy-calm" tone="dark" />
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-6">
                 <div>

@@ -25,21 +25,21 @@ export default async function FAQsPage() {
         atmosphere="editorial-quiet"
       />
 
-      <section className="bg-ivory py-16 text-forest md:py-24">
+      <section className="bg-charcoal/30 py-[clamp(3rem,6vw,5.5rem)] text-ivory">
         <Container className="max-w-4xl">
-          <FAQAccordion items={faqs} tone="light" />
+          <FAQAccordion items={faqs} />
 
           <ScrollReveal delay={0.08}>
-            <div className="mt-14 border border-forest/15 bg-ivory-soft p-8 text-center">
-              <h2 className="font-display text-3xl font-medium text-forest">
+            <div className="mt-14 border border-stone/20 bg-forest/45 p-8 text-center">
+              <h2 className="font-display text-3xl font-medium text-ivory">
                 Have Another Question?
               </h2>
-              <p className="mt-2 text-sm text-forest/75">
+              <p className="mt-2 text-sm text-stone">
                 Use the enquiry form to preview how travellers can reach out
                 with trip-specific questions.
               </p>
               <div className="mt-6">
-                <ButtonLink href="/enquiry" variant="forest">
+                <ButtonLink href="/enquiry" variant="gold">
                   Go to Enquiry Form
                 </ButtonLink>
               </div>

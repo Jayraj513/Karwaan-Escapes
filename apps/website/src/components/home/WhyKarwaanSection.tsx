@@ -34,12 +34,12 @@ export function WhyKarwaanSection() {
   return (
     <section
       aria-labelledby="why-karwaan-heading"
-      className="relative overflow-hidden border-t editorial-rule bg-charcoal py-24 text-ivory md:py-32"
+      className="relative overflow-hidden border-t editorial-rule bg-charcoal/30 py-[clamp(4rem,7vw,8rem)] text-ivory"
     >
       <CloudLayer tone="dark" intensity="subtle" />
 
       <Container className="relative z-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <ScrollReveal className="lg:col-span-4">
             <p className="font-mono text-[11px] font-medium tracking-[0.24em] text-gold uppercase">
               04 — Why Karwaan
@@ -47,7 +47,7 @@ export function WhyKarwaanSection() {
             <AnimatedText
               as="h2"
               text="Built for Travellers, Not Tourists."
-              className="mt-4 font-display text-4xl font-medium leading-[1.08] tracking-tight text-ivory sm:text-5xl"
+              className="mt-4 font-display text-[clamp(2rem,3.8vw,3.15rem)] font-medium leading-[1.08] tracking-tight text-ivory"
             />
             <p className="mt-5 text-sm leading-relaxed text-stone">
               Our philosophy prioritizes thoughtful pacing, authentic outdoor
@@ -55,14 +55,14 @@ export function WhyKarwaanSection() {
             </p>
           </ScrollReveal>
 
-          <div className="divide-y divide-stone/15 border-y border-stone/15 lg:col-span-8">
+          <div className="divide-y divide-stone/20 border border-stone/20 bg-charcoal/65 backdrop-blur-md lg:col-span-8">
             {PILLARS.map((pillar, idx) => (
               <ScrollReveal
                 key={pillar.number}
                 direction="left"
                 delay={idx * 0.06}
               >
-                <div className="group grid grid-cols-1 gap-4 py-8 transition-colors duration-300 hover:bg-forest/20 sm:grid-cols-12 sm:items-baseline sm:px-4">
+                <div className="group grid grid-cols-1 gap-3 p-6 transition-colors duration-300 hover:bg-forest/35 sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:p-8">
                   <span className="font-mono text-xs tracking-[0.22em] text-gold transition-transform duration-300 group-hover:translate-x-1 sm:col-span-2">
                     {pillar.number}
                   </span>

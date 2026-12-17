@@ -55,19 +55,25 @@ interface CloudSpec {
 
 interface CloudsAndMistProps {
   rainRef: { current: number };
+  isCompactViewport?: boolean;
 }
 
-export function CloudsAndMist({ rainRef }: CloudsAndMistProps) {
+export function CloudsAndMist({
+  rainRef,
+  isCompactViewport = false,
+}: CloudsAndMistProps) {
   const cloudGroupRef = useRef<THREE.Group>(null);
   const texture = useMemo(() => createCloudTexture(), []);
 
   const clouds = useMemo<CloudSpec[]>(() => {
     const items: CloudSpec[] = [];
+    const highCount = isCompactViewport ? 10 : 16;
+    const mistCount = isCompactViewport ? 6 : 10;
 
     // High volumetric mountain clouds traveling across peaks
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < highCount; i++) {
       items.push({
-        x: -28 + i * 3.8 + ((i % 3) - 1) * 1.4,
+        x: -28 + i * (56 / highCount) + ((i % 3) - 1) * 1.4,
         y: 2.8 + (i % 4) * 0.9,
         z: -16 - (i % 5) * 3.8,
         scaleX: 8.5 + (i % 4) * 2.4,
@@ -79,9 +85,9 @@ export function CloudsAndMist({ rainRef }: CloudsAndMistProps) {
     }
 
     // Low-lying valley mist drifting between foreground spur and midground ridge
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < mistCount; i++) {
       items.push({
-        x: -22 + i * 4.8,
+        x: -22 + i * (44 / mistCount),
         y: -0.7 + (i % 3) * 0.45,
         z: -4.5 - (i % 4) * 2.0,
         scaleX: 11.5 + (i % 3) * 3.0,
@@ -93,7 +99,7 @@ export function CloudsAndMist({ rainRef }: CloudsAndMistProps) {
     }
 
     return items;
-  }, []);
+  }, [isCompactViewport]);
 
   const dawnCloudColor = useMemo(() => new THREE.Color("#f6e4bc"), []);
   const rainCloudColor = useMemo(() => new THREE.Color("#9fb0a8"), []);

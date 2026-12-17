@@ -7,7 +7,7 @@ import { siteConfig } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-stone/15 bg-charcoal text-ivory">
+    <footer className="relative overflow-hidden border-t border-stone/20 bg-charcoal/85 text-ivory backdrop-blur-md">
       <MistLayer tone="dark" className="opacity-65" />
 
       <Container className="relative z-10 py-16 md:py-20">

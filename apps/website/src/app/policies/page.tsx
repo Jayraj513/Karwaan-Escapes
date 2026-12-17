@@ -52,16 +52,16 @@ export default function PoliciesPage() {
         atmosphere="editorial-quiet"
       />
 
-      <section className="bg-ivory py-16 text-forest md:py-24">
+      <section className="bg-charcoal/30 py-[clamp(3rem,6vw,5.5rem)] text-ivory">
         <Container className="max-w-5xl">
           <ScrollReveal>
-            <div className="mb-10 flex items-start gap-3 border border-forest/15 bg-ivory-soft p-4 text-xs leading-relaxed text-forest/85">
+            <div className="mb-10 flex items-start gap-3 border border-stone/20 bg-forest/45 p-4 text-xs leading-relaxed text-stone">
               <Info
-                className="mt-0.5 h-4 w-4 shrink-0 text-gold-muted"
+                className="mt-0.5 h-4 w-4 shrink-0 text-gold"
                 aria-hidden="true"
               />
               <p>
-                <strong className="font-semibold text-forest">
+                <strong className="font-semibold text-ivory">
                   Draft Status:
                 </strong>{" "}
                 Nothing on this page constitutes binding commercial terms. All

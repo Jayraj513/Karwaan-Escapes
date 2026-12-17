@@ -89,7 +89,7 @@ export function AnimatedGallery({ items }: AnimatedGalleryProps) {
       <div
         role="tablist"
         aria-label="Filter gallery by environment"
-        className="mb-10 flex flex-wrap items-center gap-2.5 border-b editorial-rule-dark pb-6"
+        className="mb-10 flex flex-wrap items-center gap-2.5 border-b editorial-rule pb-6"
       >
         {FILTER_TABS.map((tab) => {
           const isSelected = activeFilter === tab.id;
@@ -104,17 +104,17 @@ export function AnimatedGallery({ items }: AnimatedGalleryProps) {
                 setActiveFilter(tab.id);
               }}
               className={cn(
-                "relative border px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase transition-colors",
+                "relative min-h-[44px] border px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase transition-colors",
                 isSelected
-                  ? "border-forest text-ivory"
-                  : "border-forest/20 bg-transparent text-forest hover:border-forest"
+                  ? "border-gold text-charcoal"
+                  : "border-stone/25 bg-forest/30 text-ivory/90 hover:border-gold/60 hover:text-gold"
               )}
             >
               {isSelected && (
                 <motion.span
                   layoutId={prefersReduced ? undefined : "gallery-filter-pill"}
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                  className="absolute inset-0 bg-forest"
+                  className="absolute inset-0 bg-gold"
                   aria-hidden="true"
                 />
               )}
@@ -140,7 +140,7 @@ export function AnimatedGallery({ items }: AnimatedGalleryProps) {
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={cn(
-                "group overflow-hidden border border-forest/15 bg-charcoal transition-shadow duration-300 hover:shadow-xl hover:shadow-forest/10",
+                "group overflow-hidden border border-stone/18 bg-forest/40 transition-colors duration-300 hover:border-gold/45",
                 item.aspect === "wide" && activeFilter === "all"
                   ? "md:col-span-2"
                   : "md:col-span-1"
@@ -173,22 +173,22 @@ export function AnimatedGallery({ items }: AnimatedGalleryProps) {
                     aria-hidden="true"
                     className="absolute inset-0 bg-charcoal/0 transition-colors duration-300 group-hover:bg-charcoal/20"
                   />
-                  <span className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center border border-ivory/35 bg-charcoal/65 text-ivory opacity-0 backdrop-blur-xs transition-all duration-300 group-hover:opacity-100">
+                  <span className="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center border border-ivory/35 bg-charcoal/75 text-ivory opacity-90 backdrop-blur-xs transition-all duration-300 group-hover:border-gold group-hover:text-gold sm:opacity-0 sm:group-hover:opacity-100">
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
               </button>
 
-              <figcaption className="flex items-center justify-between gap-4 bg-ivory-soft px-5 py-4 text-forest">
+              <figcaption className="flex items-center justify-between gap-4 border-t border-stone/20 bg-charcoal/70 px-5 py-4 text-ivory backdrop-blur-md">
                 <div>
                   <p className="font-display text-xl font-medium">
                     {item.title}
                   </p>
-                  <p className="mt-0.5 font-mono text-[10px] tracking-[0.16em] text-stone-dark uppercase">
+                  <p className="mt-0.5 font-mono text-[10px] tracking-[0.16em] text-stone uppercase">
                     {item.environment}
                   </p>
                 </div>
-                <span className="font-mono text-[10px] tracking-widest text-forest/55">
+                <span className="font-mono text-[10px] tracking-widest text-gold">
                   0{idx + 1}
                 </span>
               </figcaption>
@@ -228,7 +228,7 @@ export function AnimatedGallery({ items }: AnimatedGalleryProps) {
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close lightbox"
-                  className="inline-flex h-9 w-9 items-center justify-center border border-stone/25 text-ivory transition-colors hover:border-gold hover:text-gold"
+                  className="inline-flex h-10 w-10 items-center justify-center border border-stone/25 text-ivory transition-colors hover:border-gold hover:text-gold"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -258,7 +258,7 @@ export function AnimatedGallery({ items }: AnimatedGalleryProps) {
                   type="button"
                   onClick={showPrev}
                   aria-label="Previous gallery image"
-                  className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-stone/30 bg-charcoal/75 text-ivory backdrop-blur-xs transition-colors hover:border-gold hover:text-gold"
+                  className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-stone/30 bg-charcoal/80 text-ivory backdrop-blur-xs transition-colors hover:border-gold hover:text-gold"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -266,7 +266,7 @@ export function AnimatedGallery({ items }: AnimatedGalleryProps) {
                   type="button"
                   onClick={showNext}
                   aria-label="Next gallery image"
-                  className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-stone/30 bg-charcoal/75 text-ivory backdrop-blur-xs transition-colors hover:border-gold hover:text-gold"
+                  className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-stone/30 bg-charcoal/80 text-ivory backdrop-blur-xs transition-colors hover:border-gold hover:text-gold"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -279,7 +279,7 @@ export function AnimatedGallery({ items }: AnimatedGalleryProps) {
                   </h3>
                   <p className="mt-0.5 text-xs text-stone">{activeItem.alt}</p>
                 </div>
-                <span className="font-mono text-[10px] tracking-[0.16em] text-stone/70 uppercase">
+                <span className="font-mono text-[10px] tracking-[0.16em] text-stone uppercase">
                   Use ← → keys or Esc
                 </span>
               </div>

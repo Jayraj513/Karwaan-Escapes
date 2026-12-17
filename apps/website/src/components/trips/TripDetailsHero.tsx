@@ -27,7 +27,7 @@ export function TripDetailsHero({ trip }: TripDetailsHeroProps) {
   const levelPercent = difficultyLevels[trip.difficulty] ?? 50;
 
   return (
-    <section className="relative overflow-hidden border-b border-stone/15 bg-charcoal pb-14 pt-28 text-ivory sm:pb-20 sm:pt-36 md:pb-24 md:pt-40">
+    <section className="relative overflow-hidden border-b border-stone/20 bg-charcoal/35 pb-[clamp(2.5rem,5vw,4.5rem)] pt-[clamp(6.5rem,11vw,9.5rem)] text-ivory">
       <div className="pointer-events-none absolute inset-0">
         <ParallaxImage
           src={trip.heroImage}
@@ -35,12 +35,12 @@ export function TripDetailsHero({ trip }: TripDetailsHeroProps) {
           priority
           offset={24}
           sizes="100vw"
-          imageClassName="object-[50%_42%] opacity-45"
+          imageClassName="object-[50%_42%] opacity-30"
           className="h-full w-full"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-forest/65"
+          className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/55 to-forest/45"
         />
       </div>
 
