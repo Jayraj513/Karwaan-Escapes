@@ -94,7 +94,7 @@ export interface EnquiryPayload {
 
 export interface EnquiryResponse {
   success: boolean;
-  mode: "demo";
+  mode: "demo" | "live";
   referenceId: string;
   message: string;
   receivedAt: string;
