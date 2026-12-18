@@ -1,5 +1,17 @@
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000/api/v1";
+const RAW_API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000/api/v1" : "");
+
+export const API_BASE_URL = RAW_API_BASE_URL.replace(/\/+$/, "");
+
+function requireApiBaseUrl(): string {
+  if (!API_BASE_URL) {
+    throw new Error(
+      "API configuration missing: set NEXT_PUBLIC_API_BASE_URL in your deployment environment."
+    );
+  }
+  return API_BASE_URL;
+}
 
 const ACCESS_KEY = "karwaan_ops_access";
 const REFRESH_KEY = "karwaan_ops_refresh";
@@ -54,7 +66,8 @@ export async function apiFetch<T>(
   path: string,
   options: RequestInit & { isFormData?: boolean } = {}
 ): Promise<T> {
-  const url = path.startsWith("http") ? path : `${API_BASE_URL}${path}`;
+  const baseUrl = requireApiBaseUrl();
+  const url = path.startsWith("http") ? path : `${baseUrl}${path}`;
   const token = getAccessToken();
   const headers = new Headers(options.headers || {});
   if (token) headers.set("Authorization", `Bearer ${token}`);
@@ -91,7 +104,7 @@ export async function apiFetch<T>(
 }
 
 export async function downloadExportFile(path: string, fallbackFilename: string) {
-  const url = `${API_BASE_URL}${path}`;
+  const url = `${requireApiBaseUrl()}${path}`;
   const token = getAccessToken();
   const res = await fetch(url, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},

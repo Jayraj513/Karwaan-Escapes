@@ -47,22 +47,8 @@ function applyDocumentTheme(resolved: ResolvedTheme) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [preference, setPreference] = useState<ThemePreference>(() => {
-    if (typeof window === "undefined") return "dark";
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "dark" || saved === "light" || saved === "system") {
-      return saved;
-    }
-    return "dark";
-  });
-
-  const [resolved, setResolved] = useState<ResolvedTheme>(() => {
-    if (typeof document !== "undefined") {
-      const attr = document.documentElement.getAttribute("data-theme");
-      if (attr === "light" || attr === "dark") return attr;
-    }
-    return "dark";
-  });
+  const [preference, setPreference] = useState<ThemePreference>("dark");
+  const [resolved, setResolved] = useState<ResolvedTheme>("dark");
 
   const applyPref = useCallback((pref: ThemePreference) => {
     const nextResolved = resolvePreference(pref);
@@ -72,15 +58,23 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      applyPref(preference);
+      const saved =
+        typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
+      const initialPref: ThemePreference =
+        saved === "dark" || saved === "light" || saved === "system" ? saved : "dark";
+      setPreference(initialPref);
+      applyPref(initialPref);
     }, 0);
+    return () => clearTimeout(timer);
+  }, [applyPref]);
+
+  useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: light)");
     const handleSystemChange = () => {
       if (preference === "system") applyPref("system");
     };
     mq.addEventListener("change", handleSystemChange);
     return () => {
-      clearTimeout(timer);
       mq.removeEventListener("change", handleSystemChange);
     };
   }, [preference, applyPref]);

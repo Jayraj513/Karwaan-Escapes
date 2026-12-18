@@ -167,47 +167,49 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-7 border-t border-stone/15 pt-5">
-          <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-stone/80 uppercase">
-            <Compass className="h-3.5 w-3.5 text-gold" />
-            Local Development Seed Credentials
+        {process.env.NODE_ENV !== "production" && (
+          <div className="mt-7 border-t border-stone/15 pt-5">
+            <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-stone/80 uppercase">
+              <Compass className="h-3.5 w-3.5 text-gold" />
+              Local Development Seed Credentials
+            </div>
+            <div className="mt-2.5 grid gap-2 text-xs text-stone">
+              <button
+                type="button"
+                onClick={() => {
+                  setUsername("owner@karwaan.local");
+                  setPassword("KarwaanOwner#2026");
+                }}
+                className="flex items-center justify-between border border-stone/15 bg-forest/30 px-3 py-2 text-left hover:border-gold/40 hover:text-ivory"
+              >
+                <span>Owner / Super Admin</span>
+                <span className="font-mono text-[11px] text-gold">owner@karwaan.local</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setUsername("staff@karwaan.local");
+                  setPassword("KarwaanStaff#2026");
+                }}
+                className="flex items-center justify-between border border-stone/15 bg-forest/30 px-3 py-2 text-left hover:border-gold/40 hover:text-ivory"
+              >
+                <span>Operations Staff</span>
+                <span className="font-mono text-[11px] text-gold">staff@karwaan.local</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setUsername("leader@karwaan.local");
+                  setPassword("KarwaanLeader#2026");
+                }}
+                className="flex items-center justify-between border border-stone/15 bg-forest/30 px-3 py-2 text-left hover:border-gold/40 hover:text-ivory"
+              >
+                <span>Trek Leader</span>
+                <span className="font-mono text-[11px] text-gold">leader@karwaan.local</span>
+              </button>
+            </div>
           </div>
-          <div className="mt-2.5 grid gap-2 text-xs text-stone">
-            <button
-              type="button"
-              onClick={() => {
-                setUsername("owner@karwaan.local");
-                setPassword("KarwaanOwner#2026");
-              }}
-              className="flex items-center justify-between border border-stone/15 bg-forest/30 px-3 py-2 text-left hover:border-gold/40 hover:text-ivory"
-            >
-              <span>Owner / Super Admin</span>
-              <span className="font-mono text-[11px] text-gold">owner@karwaan.local</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setUsername("staff@karwaan.local");
-                setPassword("KarwaanStaff#2026");
-              }}
-              className="flex items-center justify-between border border-stone/15 bg-forest/30 px-3 py-2 text-left hover:border-gold/40 hover:text-ivory"
-            >
-              <span>Operations Staff</span>
-              <span className="font-mono text-[11px] text-gold">staff@karwaan.local</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setUsername("leader@karwaan.local");
-                setPassword("KarwaanLeader#2026");
-              }}
-              className="flex items-center justify-between border border-stone/15 bg-forest/30 px-3 py-2 text-left hover:border-gold/40 hover:text-ivory"
-            >
-              <span>Trek Leader</span>
-              <span className="font-mono text-[11px] text-gold">leader@karwaan.local</span>
-            </button>
-          </div>
-        </div>
+        )}
       </motion.div>
     </div>
   );
