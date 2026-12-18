@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  --ops-forest: #14251d;
+  --ops-forest-light: #1c3328;
+  --ops-charcoal: #111513;
+  --ops-surface: #171d1a;
+  --ops-ivory: #f4f1e8;
+  --ops-stone: #b9b5a8;
+  --ops-gold: #e7c943;
+  --ops-border: rgba(185, 181, 168, 0.2);
+  --ops-positive: #6ee7b7;
+  --ops-negative: #fca5a5;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --ops-forest: #ebe6d8;
+  --ops-forest-light: #e0dac8;
+  --ops-charcoal: #f4f1e8;
+  --ops-surface: #ffffff;
+  --ops-ivory: #111513;
+  --ops-stone: #565d55;
+  --ops-gold: #8c6900;
+  --ops-border: rgba(20, 37, 29, 0.16);
+  --ops-positive: #047857;
+  --ops-negative: #b91c1c;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-forest: var(--ops-forest);
+  --color-forest-light: var(--ops-forest-light);
+  --color-charcoal: var(--ops-charcoal);
+  --color-surface: var(--ops-surface);
+  --color-ivory: var(--ops-ivory);
+  --color-stone: var(--ops-stone);
+  --color-gold: var(--ops-gold);
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+body {
+  background-color: var(--ops-charcoal);
+  color: var(--ops-ivory);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Primary gold CTA buttons maintain crisp dark ink in both Light & Dark themes */
+html[data-theme="light"] .bg-gold {
+  background-color: #e7c943;
+  color: #111513 !important;
+  border-color: #bfa01c;
+}
+
+html[data-theme="light"] .bg-gold:hover {
+  background-color: #f0d75e;
+}
+
+/* Ensure readable semantic text/surfaces across badges, alerts, charts, and toasts in Light Mode */
+html[data-theme="light"] .text-emerald-300,
+html[data-theme="light"] .text-emerald-200 {
+  color: #065f46;
+}
+
+html[data-theme="light"] .bg-emerald-950\/50,
+html[data-theme="light"] .bg-emerald-950\/60 {
+  background-color: #ecfdf5;
+  border-color: rgba(4, 120, 87, 0.3);
+}
+
+html[data-theme="light"] .text-red-300,
+html[data-theme="light"] .text-red-200,
+html[data-theme="light"] .text-red-100 {
+  color: #991b1b;
+}
+
+html[data-theme="light"] .bg-red-950\/30,
+html[data-theme="light"] .bg-red-950\/50,
+html[data-theme="light"] .bg-red-950\/60,
+html[data-theme="light"] .bg-red-950\/90,
+html[data-theme="light"] .bg-red-900\/70,
+html[data-theme="light"] .bg-red-900\/75 {
+  background-color: #fef2f2;
+  border-color: rgba(185, 28, 28, 0.3);
+}
+
+html[data-theme="light"] .text-amber-200,
+html[data-theme="light"] .text-amber-300 {
+  color: #92400e;
+}
+
+html[data-theme="light"] .bg-amber-950\/50,
+html[data-theme="light"] .bg-amber-950\/60 {
+  background-color: #fffbeb;
+  border-color: rgba(180, 83, 9, 0.3);
+}
+
+html[data-theme="light"] .text-sky-200 {
+  color: #075985;
+}
+
+html[data-theme="light"] .bg-sky-950\/60 {
+  background-color: #f0f9ff;
+  border-color: rgba(3, 105, 161, 0.3);
+}
+
+html[data-theme="light"] .text-purple-200 {
+  color: #6b21a8;
+}
+
+html[data-theme="light"] .bg-purple-950\/60 {
+  background-color: #faf5ff;
+  border-color: rgba(126, 34, 206, 0.3);
+}
+
+html[data-theme="light"] .bg-charcoal\/85,
+html[data-theme="light"] .bg-charcoal\/80 {
+  background-color: rgba(20, 37, 29, 0.45);
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111513 !important;
+  }
+}

@@ -108,22 +108,33 @@ export function EnquiryForm({ trips }: EnquiryFormProps) {
           />
           <div>
             <p className="font-mono text-[11px] tracking-[0.2em] text-gold uppercase">
-              Demo Form Validated — Ref: {result.referenceId}
+              {result.mode === "live"
+                ? `Enquiry Logged — Ref: ${result.referenceId}`
+                : `Demo Form Validated — Ref: ${result.referenceId}`}
             </p>
             <h2 className="mt-2 font-display text-3xl font-medium text-ivory">
-              Enquiry Preview Recorded (Demo Mode)
+              {result.mode === "live"
+                ? "Enquiry Recorded with Karwaan Operations"
+                : "Enquiry Preview Recorded (Demo Mode)"}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ivory/90">
               {result.message}
             </p>
-            <div className="mt-5 border border-stone/20 bg-charcoal/75 p-4 text-xs text-stone">
-              <strong className="text-ivory">Important transparency note:</strong>{" "}
-              Because no live email service, database, or WhatsApp business
-              number is connected yet, this submission has{" "}
-              <strong className="text-ivory">not</strong> been transmitted to
-              the Karwaan Escapes team. Once backend APIs are connected, this
-              exact flow will deliver confirmed enquiries.
-            </div>
+            {result.mode === "demo" ? (
+              <div className="mt-5 border border-stone/20 bg-charcoal/75 p-4 text-xs text-stone">
+                <strong className="text-ivory">Important transparency note:</strong>{" "}
+                Because no live email service, database, or WhatsApp business
+                number is connected yet, this submission has{" "}
+                <strong className="text-ivory">not</strong> been transmitted to
+                the Karwaan Escapes team. Once backend APIs are connected, this
+                exact flow will deliver confirmed enquiries.
+              </div>
+            ) : (
+              <div className="mt-5 border border-emerald-400/25 bg-charcoal/75 p-4 text-xs text-stone">
+                Your enquiry has been stored in Karwaan Operations for follow-up.
+                Confirmed seats are reserved only after payment verification.
+              </div>
+            )}
             <button
               type="button"
               onClick={() => {
